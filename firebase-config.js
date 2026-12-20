@@ -1,0 +1,1 @@
+const firebaseConfig={apiKey:"AIzaSyCwz3RX1lt39196Nxgyb7fvHF7BPGS2uvk",authDomain:"vman-hubbies.firebaseapp.com",projectId:"vman-hubbies",storageBucket:"vman-hubbies.firebasestorage.app",messagingSenderId:"991677122226",appId:"1:991677122226:web:dd5e5193e03a6a69aa2bab",measurementId:"G-TLBFB5YP7S"};

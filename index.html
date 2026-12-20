@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Vman Hobbies</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#10161a">
+<style>
+:root{--bg:#10161a;--card:#18222a;--ink:#eef3f5;--mut:#8fa3ad;--ac:#f2a93b;--ac2:#2fd0b5;--r:14px}
+*{box-sizing:border-box;margin:0}body{font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:70px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+header{position:sticky;top:0;z-index:20;background:#0b1013;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.logo{font-weight:800;font-size:18px;color:var(--ac);white-space:nowrap}
+.srch{flex:1;display:flex;align-items:center;gap:8px;background:#fff;color:#222;border-radius:30px;padding:7px 14px}.srch input{flex:1;border:0;outline:0;font:inherit;min-width:0}
+.ib{position:relative;padding:6px;border-radius:50%}.dot{position:absolute;top:0;right:0;background:#e5484d;color:#fff;font-size:10px;border-radius:9px;padding:0 5px}
+.tabs{display:flex;position:sticky;top:56px;z-index:19;background:#0b1013;border-bottom:1px solid #223}.tabs button{flex:1;padding:12px 4px;color:var(--mut);font-weight:600;border-bottom:3px solid transparent;transition:.25s}.tabs .on{color:var(--ac);border-color:var(--ac)}
+main{max-width:1100px;margin:auto;padding:14px}
+.ads{position:relative;overflow:hidden;border-radius:var(--r);margin-bottom:16px;aspect-ratio:16/6;background:#000}.ads .tr{display:flex;height:100%;transition:transform .6s ease}.ads .s{min-width:100%;height:100%}.ads img,.ads video{width:100%;height:100%;object-fit:cover;display:block}
+.dots{position:absolute;bottom:8px;width:100%;display:flex;justify-content:center;gap:6px}.dots i{width:7px;height:7px;border-radius:9px;background:#fff6}.dots i.on{background:var(--ac);width:18px;transition:.3s}
+h2{margin:6px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}.card:hover{transform:translateY(-3px)}
+.card .im{aspect-ratio:1;background:#0b1013;cursor:pointer;position:relative}.card img{width:100%;height:100%;object-fit:cover}.card .b{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pr{color:var(--ac);font-weight:800;font-size:18px}.pr small{color:var(--mut);font-weight:400;font-size:11px}
+.row{display:flex;gap:6px;margin-top:auto}.btn{background:var(--ac);color:#111;font-weight:700;padding:9px 14px;border-radius:30px;transition:.2s}.btn:hover{filter:brightness(1.1)}.btn.o{background:none;border:2px solid var(--ac);color:var(--ac);padding:7px 10px}.btn.w{width:100%}
+.pin{position:absolute;top:8px;left:8px;background:var(--ac);color:#111;font-size:11px;font-weight:700;padding:2px 8px;border-radius:9px}
+.play{position:absolute;inset:0;display:grid;place-items:center}.play span{width:54px;height:54px;border-radius:50%;background:#e5484dee;display:grid;place-items:center}
+.posts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.post .t{padding:12px}.post .im{aspect-ratio:16/9}.post p{color:var(--mut);white-space:pre-wrap}
+.ov{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:flex-end;justify-content:center}.ov.on{display:flex;animation:f .25s}.pn{background:#fff;color:#1b2227;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px;animation:u .3s ease}
+@media(min-width:700px){.ov{align-items:center}.pn{border-radius:20px}}
+.pn h3{margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}.pn input,.pn textarea{width:100%;padding:11px;border:1px solid #cfd8dc;border-radius:10px;margin-bottom:10px;font:inherit}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;border-radius:12px;margin-bottom:10px}.gal>*{min-width:100%;scroll-snap-align:center;aspect-ratio:4/3;object-fit:contain;background:#111;border-radius:12px}
+.side{position:fixed;top:0;bottom:0;right:0;width:min(340px,90vw);background:#fff;color:#1b2227;z-index:60;transform:translateX(105%);transition:.3s;padding:16px;overflow:auto}.side.on{transform:none}.side.l{right:auto;left:0;transform:translateX(-105%)}.side.l.on{transform:none}
+.msg{padding:10px;border-bottom:1px solid #e3e8eb;cursor:pointer}.msg b{display:block}.msg .bd{display:none;color:#555;margin-top:4px}.msg.open .bd{display:block}.msg.un b:before{content:"";display:inline-block;width:8px;height:8px;border-radius:9px;background:#e5484d;margin-right:6px}
+.ci{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eee}.ci img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+.nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);width:min(520px,94vw);background:#fff;color:#555;border-radius:40px;display:flex;justify-content:space-around;padding:8px;z-index:30;box-shadow:0 6px 24px #0008}.nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;position:relative}
+footer{background:#0b1013;margin-top:30px;padding:26px 16px 90px;text-align:center;color:var(--mut)}footer a{color:var(--ink);margin:0 8px;text-decoration:none}.pay{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}.pay svg{height:30px;border-radius:5px;background:#fff}
+.about{background:#0b1013;border-radius:var(--r);padding:20px;margin-top:24px}
+#wa{position:fixed;left:12px;bottom:90px;z-index:40;touch-action:none;display:none}#wa .c{width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;box-shadow:0 4px 16px #0007}#wa .x{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:12px;display:grid;place-items:center}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}#fx i{position:absolute;top:-30px;animation:fall linear infinite}
+#inst{position:fixed;top:0;left:0;right:0;background:var(--ac);color:#111;z-index:80;padding:10px;display:none;justify-content:center;gap:12px;align-items:center;font-weight:600}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:30px;z-index:90;animation:f .3s}
+@keyframes f{from{opacity:0}}@keyframes u{from{transform:translateY(40px);opacity:0}}@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="inst"><span>Get the Vman app</span><button class="btn" id="instb" style="padding:5px 14px">Install</button><button id="instx">✕</button></div>
+<div id="fx"></div>
+<header><span class="logo">VMAN</span><label class="srch"><svg class="i"><use href="#s"/></svg><input id="q" placeholder="Search..."></label>
+<button class="ib" id="bell"><svg class="i"><use href="#bl"/></svg><span class="dot" id="bc" hidden>0</span></button></header>
+<div class="tabs"><button data-t="hobbies" class="on">Vman Hobbies</button><button data-t="innovations">Vman Innovations</button><button data-t="studios">Vman Studios</button></div>
+<main><div class="ads" id="ads" hidden><div class="tr" id="adt"></div><div class="dots" id="add"></div></div><h2 id="ttl"></h2><div id="list"></div>
+<section class="about" id="about"><h2>About Vman</h2><p style="color:var(--mut)">Vman Hobbies, Vman Studios and Vman Innovations are one family built around RC technology, electronics, innovation and video editing. Hobbies is our shop for tools and parts. Innovations shows our builds and experiments. Studios is where we share our video work.</p><p style="margin-top:12px"><a class="btn" href="https://www.patreon.com/cw/Igwevictorman/membership" target="_blank" rel="noopener">Support us on Patreon</a></p></section></main>
+<footer><div><a href="#" id="cu">Contact us</a><a href="https://www.patreon.com/cw/Igwevictorman/membership" target="_blank" rel="noopener">Patreon</a></div>
+<div class="pay" id="pay"></div><small>Secure payments by Paystack · © 2026 Vman Hobbies</small></footer>
+<nav class="nav"><button id="nm"><svg class="i"><use href="#m"/></svg>Menu</button><button id="nh"><svg class="i"><use href="#h"/></svg>Home</button><button id="nc"><svg class="i"><use href="#c"/></svg>Cart<span class="dot" id="cc" hidden>0</span></button><button id="np"><svg class="i"><use href="#u"/></svg><span id="pl">Profile</span></button></nav>
+<a id="wa" href="#"><div class="c"><svg class="i" style="width:28px;height:28px"><use href="#w"/></svg></div><span class="x" id="wx">✕</span></a>
+<div class="ov" id="ov"><div class="pn" id="pn"></div></div>
+<aside class="side" id="cart"></aside><aside class="side l" id="menu"></aside><aside class="side" id="bsd"></aside>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="bl" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+<symbol id="m" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="h" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10H3z"/></symbol><symbol id="c" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></symbol>
+<symbol id="u" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol><symbol id="w" viewBox="0 0 24 24"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/></symbol><symbol id="p" viewBox="0 0 24 24"><path fill="#fff" stroke="none" d="M8 5v14l11-7z"/></symbol></defs></svg>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://js.paystack.co/v1/inline.js"></script><script src="firebase-config.js"></script>
+<script>
+const PK="pk_live_4ff37d15381d1d12c78fd66f7bc86beb64c59415",PHONE="2349032292949",MAIL="vmancompany@gmail.com";
+firebase.initializeApp(firebaseConfig);const db=firebase.firestore(),auth=firebase.auth();
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tab="hobbies",P=[],POS=[],ADS=[],MSG=[],RATE=1500,cart=JSON.parse(localStorage.getItem("cart")||"[]"),user=null;
+const usd=n=>"$"+(n/RATE).toFixed(2),ngn=n=>"₦"+Number(n).toLocaleString();
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2500)}
+function open(h){$("#pn").innerHTML=h;$("#ov").classList.add("on")}function shut(){$("#ov").classList.remove("on")}
+$("#ov").onclick=e=>{if(e.target.id=="ov")shut()};
+function side(id,h){document.querySelectorAll(".side").forEach(s=>s!=$(id)&&s.classList.remove("on"));if(h!=null)$(id).innerHTML=h;$(id).classList.toggle("on")}
+const X='<button onclick="shut()" style="font-size:20px">✕</button>',SX=i=>`<button onclick="document.querySelector('${i}').classList.remove('on')" style="float:right;font-size:20px">✕</button>`;
+// data
+db.doc("settings/site").onSnapshot(d=>{const s=d.data()||{};RATE=s.rate||1500;theme(s.theme);render()});
+db.collection("products").onSnapshot(s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+db.collection("posts").orderBy("ts","desc").onSnapshot(s=>{POS=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+db.collection("ads").orderBy("ts","desc").onSnapshot(s=>{ADS=s.docs.map(d=>d.data());ads()});
+db.collection("notifications").orderBy("ts","desc").limit(30).onSnapshot(s=>{MSG=s.docs.map(d=>({id:d.id,...d.data()}));const seen=JSON.parse(localStorage.getItem("seen")||"[]"),n=MSG.filter(m=>!seen.includes(m.id)).length;$("#bc").hidden=!n;$("#bc").textContent=n});
+auth.onAuthStateChanged(u=>{user=u;$("#pl").textContent=u?(u.displayName||u.email.split("@")[0]).slice(0,8):"Profile"});
+// render
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x==b));render()});
+$("#q").oninput=render;
+const yt=u=>{const m=String(u||"").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);return m?`https://img.youtube.com/vi/${m[1]}/hqdefault.jpg`:""};
+function render(){const q=$("#q").value.toLowerCase();$("#ttl").textContent={hobbies:"Vman Hobbies Shop",innovations:"Vman Innovations",studios:"Vman Studios"}[tab];
+if(tab=="hobbies"){const l=P.filter(p=>(p.name+" "+(p.desc||"")).toLowerCase().includes(q)).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.ts?.seconds||0)-(a.ts?.seconds||0));
+$("#list").innerHTML=l.length?`<div class="grid">${l.map(p=>`<div class="card"><div class="im" onclick="prod('${p.id}')">${p.pinned?'<span class="pin">Pinned</span>':""}<img loading="lazy" src="${esc(p.cover)}" alt="${esc(p.name)}"></div><div class="b"><div class="nm">${esc(p.name)}</div><div class="pr">${usd(p.price)} <small>${ngn(p.price)}</small></div><div class="row"><button class="btn" onclick="buy('${p.id}')">Buy now</button><button class="btn o" aria-label="Add to cart" onclick="add('${p.id}')"><svg class="i"><use href="#c"/></svg></button></div></div></div>`).join("")}</div>`:'<p style="color:var(--mut)">No products yet. Check back soon.</p>'}
+else{const l=POS.filter(p=>p.tab==tab&&(p.title+" "+(p.text||"")).toLowerCase().includes(q));
+$("#list").innerHTML=l.length?`<div class="posts">${l.map(p=>{const im=p.cover||yt(p.link);return`<div class="card post">${im?`<div class="im" ${p.link?`onclick="window.open('${esc(p.link)}','_blank','noopener')"`:""}><img loading="lazy" src="${esc(im)}" alt="">${p.link?'<div class="play"><span><svg class="i"><use href="#p"/></svg></span></div>':""}</div>`:""}<div class="t"><div class="nm">${esc(p.title)}</div><p>${esc(p.text)}</p></div></div>`}).join("")}</div>`:'<p style="color:var(--mut)">Nothing posted here yet.</p>'}}
+// ads
+let ai=0,at;function ads(){$("#ads").hidden=!ADS.length;$("#adt").innerHTML=ADS.map(a=>{const m=/\.(mp4|webm)(\?|$)/i.test(a.url)?`<video src="${esc(a.url)}" muted autoplay loop playsinline></video>`:`<img src="${esc(a.url)}" alt="">`;return`<div class="s" style="${a.link?"cursor:pointer":""}" ${a.link?`onclick="window.open('${esc(a.link)}','_blank','noopener')"`:""}>${m}</div>`}).join("");
+$("#add").innerHTML=ADS.map(()=>"<i></i>").join("");ai=0;go();clearInterval(at);at=setInterval(()=>{ai=(ai+1)%ADS.length;go()},15000)}
+function go(){$("#adt").style.transform=`translateX(-${ai*100}%)`;[...$("#add").children].forEach((d,i)=>d.classList.toggle("on",i==ai))}
+// product
+function prod(id){const p=P.find(x=>x.id==id),imgs=[p.cover,...(p.images||[])];const v=p.video?(/youtu/.test(p.video)?`<iframe src="https://www.youtube.com/embed/${(p.video.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)||[])[1]}" allowfullscreen style="border:0"></iframe>`:`<a class="btn" href="${esc(p.video)}" target="_blank" rel="noopener" style="display:grid;place-items:center">Watch video</a>`):"";
+open(`<h3>${esc(p.name)}${X}</h3><div class="gal">${v}${imgs.map(i=>`<img src="${esc(i)}" alt="">`).join("")}</div><div class="pr">${usd(p.price)} <small>${ngn(p.price)}</small></div><p style="margin:10px 0;white-space:pre-wrap">${esc(p.desc)}</p><div class="row"><button class="btn w" onclick="buy('${id}')">Buy now</button><button class="btn o w" onclick="add('${id}');shut()">Add to cart</button></div>`)}
+// cart
+function save(){localStorage.setItem("cart",JSON.stringify(cart));const n=cart.reduce((a,c)=>a+c.q,0);$("#cc").hidden=!n;$("#cc").textContent=n}
+function add(id){const c=cart.find(x=>x.id==id);c?c.q++:cart.push({id,q:1});save();toast("Added to cart")}
+function buy(id){if(!cart.find(x=>x.id==id))cart.push({id,q:1});save();shut();checkout()}
+const tot=()=>cart.reduce((a,c)=>a+(P.find(p=>p.id==c.id)?.price||0)*c.q,0);
+function showCart(){cart=cart.filter(c=>P.find(p=>p.id==c.id));const t=tot();side("#cart",`${SX("#cart")}<h3>My cart</h3>${cart.length?cart.map(c=>{const p=P.find(x=>x.id==c.id);return`<div class="ci"><img src="${esc(p.cover)}" alt=""><div style="flex:1"><div class="nm">${esc(p.name)}</div><b>${usd(p.price)}</b></div><button onclick="qty('${c.id}',-1)">−</button>${c.q}<button onclick="qty('${c.id}',1)">+</button></div>`}).join("")+`<p style="margin:14px 0"><b>Total ${usd(t)}</b> <small>(${ngn(t)})</small></p><button class="btn w" onclick="checkout()">Checkout</button>`:"<p>Your cart is empty.</p>"}`);if(!$("#cart").classList.contains("on"))$("#cart").classList.add("on")}
+function qty(id,d){const c=cart.find(x=>x.id==id);c.q+=d;if(c.q<1)cart=cart.filter(x=>x!=c);save();showCart()}
+$("#nc").onclick=()=>{if($("#cart").classList.contains("on"))return side("#cart");showCart()};
+function checkout(){document.querySelectorAll(".side").forEach(s=>s.classList.remove("on"));const t=tot();if(!t)return toast("Cart is empty");
+open(`<h3>Checkout${X}</h3><input id="cn" placeholder="Full name" value="${esc(user?.displayName||"")}"><input id="cp" placeholder="Phone number" inputmode="tel"><input id="ce" placeholder="Email" type="email" value="${esc(user?.email||"")}"><textarea id="ca" rows="3" placeholder="Delivery address, city, state"></textarea><p style="margin-bottom:10px">Total <b>${usd(t)}</b> · charged as <b>${ngn(t)}</b></p><button class="btn w" onclick="pay()">Pay with Paystack</button>`)}
+function pay(){const n=$("#cn").value.trim(),ph=$("#cp").value.trim(),e=$("#ce").value.trim(),a=$("#ca").value.trim();if(!n||!ph||!/\S+@\S+\.\S+/.test(e)||!a)return toast("Fill in all details");const t=tot(),items=cart.map(c=>({name:P.find(p=>p.id==c.id).name,q:c.q}));
+PaystackPop.setup({key:PK,email:e,amount:Math.round(t*100),currency:"NGN",ref:"VM"+Date.now(),metadata:{custom_fields:[{display_name:"Name",variable_name:"name",value:n},{display_name:"Phone",variable_name:"phone",value:ph},{display_name:"Address",variable_name:"address",value:a}]},
+callback:r=>{db.collection("orders").add({ref:r.reference,name:n,phone:ph,email:e,address:a,items,total:t,uid:user?.uid||null,ts:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});cart=[];save();open(`<h3>Payment received${X}</h3><p>Thank you, ${esc(n)}. Reference: <b>${r.reference}</b>. We will contact you on ${esc(ph)} about delivery.</p>`)},onClose:()=>toast("Payment cancelled")}).openIframe()}
+// bell
+$("#bell").onclick=()=>{side("#bsd",`${SX("#bsd")}<h3>Notifications</h3>${MSG.length?MSG.map(m=>`<div class="msg" data-i="${m.id}" onclick="this.classList.toggle('open');rd('${m.id}',this)"><b>${esc(m.title)}</b><div class="bd">${esc(m.body)}</div></div>`).join(""):"<p>No messages yet.</p>"}`);const seen=JSON.parse(localStorage.getItem("seen")||"[]");document.querySelectorAll("#bsd .msg").forEach(e=>{if(!seen.includes(e.dataset.i))e.classList.add("un")})};
+function rd(id,e){const s=new Set(JSON.parse(localStorage.getItem("seen")||"[]"));s.add(id);localStorage.setItem("seen",JSON.stringify([...s]));e.classList.remove("un");const n=MSG.filter(m=>!s.has(m.id)).length;$("#bc").hidden=!n;$("#bc").textContent=n}
+// menu/auth/contact
+function menu(){side("#menu",`${SX("#menu")}<h3>Menu</h3>${[["Vman Hobbies","hobbies"],["Vman Innovations","innovations"],["Vman Studios","studios"]].map(t=>`<div class="msg" onclick="document.querySelector('[data-t=${t[1]}]').click();side('#menu')"><b>${t[0]}</b></div>`).join("")}<div class="msg" onclick="location.hash='about';document.querySelector('#about').scrollIntoView({behavior:'smooth'});side('#menu')"><b>About Vman</b></div><div class="msg" onclick="contact();side('#menu')"><b>Contact us</b></div><a class="msg" style="display:block;color:inherit;text-decoration:none" href="https://www.patreon.com/cw/Igwevictorman/membership" target="_blank" rel="noopener"><b>Patreon</b></a><div class="msg" onclick="${user?"auth.signOut();side('#menu')":"acct();side('#menu')"}"><b>${user?"Sign out":"Sign in / Create account"}</b></div>`)}
+$("#nm").onclick=menu;$("#nh").onclick=()=>scrollTo({top:0,behavior:"smooth"});$("#np").onclick=()=>user?menu():acct();
+function acct(m="in"){open(`<h3>${m=="in"?"Sign in":"Create account"}${X}</h3><button class="btn w" style="background:#fff;border:1px solid #cfd8dc;margin-bottom:10px" onclick="goog()">Continue with Google</button>${m=="up"?'<input id="an" placeholder="Full name">':""}<input id="ae" type="email" placeholder="Email"><input id="ap" type="password" placeholder="Password (min 6)"><button class="btn w" onclick="em('${m}')">${m=="in"?"Sign in":"Create account"}</button><p style="margin-top:10px;text-align:center;cursor:pointer;color:#0a7" onclick="acct('${m=="in"?"up":"in"}')">${m=="in"?"New here? Create account":"Have an account? Sign in"}</p>`)}
+async function goog(){try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());shut()}catch(e){toast(e.message)}}
+async function em(m){try{const e=$("#ae").value,p=$("#ap").value;if(m=="up"){const r=await auth.createUserWithEmailAndPassword(e,p);await r.user.updateProfile({displayName:$("#an").value})}else await auth.signInWithEmailAndPassword(e,p);shut()}catch(x){toast(x.message.replace("Firebase: ",""))}}
+function contact(){open(`<h3>Contact us${X}</h3><input id="mn" placeholder="Your name"><input id="ms" placeholder="Subject"><textarea id="mb" rows="5" placeholder="Your message"></textarea><button class="btn w" onclick="location.href='https://mail.google.com/mail/?view=cm&to=${MAIL}&su='+encodeURIComponent($('#ms').value)+'&body='+encodeURIComponent($('#mb').value+'\\n\\n'+$('#mn').value)">Send via Gmail</button>`)}$("#cu").onclick=e=>{e.preventDefault();contact()};
+// payment badges
+$("#pay").innerHTML=["Card","Bank","Transfer","USSD","Visa","Mastercard","Verve"].map(t=>`<svg viewBox="0 0 80 30"><text x="40" y="20" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#1b2a41">${t}</text></svg>`).join("");
+// whatsapp overlay (draggable)
+const wa=$("#wa");if(Date.now()>(+localStorage.getItem("waHide")||0))wa.style.display="block";let drag=false,mv=false,sx,sy,ox,oy;
+wa.onpointerdown=e=>{drag=true;mv=false;sx=e.clientX;sy=e.clientY;const r=wa.getBoundingClientRect();ox=r.left;oy=r.top;wa.setPointerCapture(e.pointerId)};
+wa.onpointermove=e=>{if(!drag)return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)mv=true;wa.style.left=ox+e.clientX-sx+"px";wa.style.top=oy+e.clientY-sy+"px";wa.style.bottom="auto"};
+wa.onpointerup=e=>{drag=false;if(!mv&&e.target.id!="wx")open_wa()};
+function open_wa(){window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent("Hello vman hobbies")}`,"_blank","noopener")}
+$("#wx").onclick=e=>{e.stopPropagation();wa.style.display="none";localStorage.setItem("waHide",Date.now()+600000)};wa.onclick=e=>e.preventDefault();
+setTimeout(()=>{if(Date.now()>(+localStorage.getItem("waHide")||0))wa.style.display="block"},600000);
+// celebration themes
+const TH={christmas:["❄","#fff"],valentine:["♥","#ff5a7a"],easter:["✿","#ffd166"],ribbon:["✦","#f2a93b"],flowers:["✿","#ff8fb1"]};
+function theme(n){const f=$("#fx");f.innerHTML="";const t=TH[n];if(!t)return;for(let i=0;i<24;i++){const e=document.createElement("i");e.textContent=t[0];e.style.cssText=`left:${Math.random()*100}%;color:${t[1]};font-size:${10+Math.random()*16}px;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*10}s;opacity:.8`;f.append(e)}}
+// PWA
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");let dp;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#inst").style.display="flex"});$("#instb").onclick=async()=>{dp.prompt();await dp.userChoice;$("#inst").style.display="none"};$("#instx").onclick=()=>$("#inst").style.display="none";
+render();save();
+</script></body></html>
