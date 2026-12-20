@@ -40,7 +40,9 @@ main{max-width:1000px;margin:auto;padding:18px 16px 60px}.sh{display:flex;align-
 <script>
 const ADMIN="vmancompany@gmail.com",MAX=6*1024*1024;firebase.initializeApp(firebaseConfig);const db=firebase.firestore(),auth=firebase.auth(),st=firebase.storage(),TS=()=>firebase.firestore.FieldValue.serverTimestamp();
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const ic=(n,c="")=>`<svg class="i ${c}"><use href="#${n}"/></svg>`;
-function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3200)}
+function toast(t,ms=3200){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),ms)}
+st.setMaxUploadRetryTime(15000);st.setMaxOperationRetryTime(15000);
+function why(e){const c=e.code||"";if(c=="permission-denied")return"Firestore blocked this. Publish firestore.rules in Firebase, then sign out and in again.";if(c=="storage/unauthorized")return"Storage blocked the upload. Publish storage.rules in Firebase Storage.";if(c.startsWith("storage/"))return"Upload failed ("+c+"). Check that Firebase Storage is turned on. New projects need the Blaze plan for Storage.";if(c=="unavailable")return"No connection to Firebase. Try again.";return"Could not save: "+(e.message||c)}
 function ask(title,text,ok,fn){$("#md").innerHTML=`<h3>${esc(title)}</h3><p>${esc(text)}</p><div class="f"><button class="btn o" data-x>Cancel</button><button class="btn r" data-ok>${ok}</button></div>`;$("#ov").classList.add("on");$("#md").querySelector("[data-x]").onclick=()=>$("#ov").classList.remove("on");$("#md").querySelector("[data-ok]").onclick=()=>{$("#ov").classList.remove("on");fn()}}
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}$("#thi").setAttribute("href",t=="light"?"#moon":"#sun")}setTheme(document.documentElement.dataset.theme);$("#th").onclick=()=>setTheme(document.documentElement.dataset.theme=="light"?"dark":"light");
 // ---- login: the create button exists only until the first admin is created
@@ -101,7 +103,7 @@ try{const out={};for(const f of sc.f){const v=F.v[f.k];if(isF(f)){const urls=[];
 else out[f.k]=f.t=="number"?+v:f.t=="check"?!!v:String(v).trim()}
 if(sc.tab)out.tab=sc.tab;
 if(F.id)await db.collection(sc.col).doc(F.id).update(out);else await db.collection(sc.col).add({...out,ts:TS()});
-toast(F.id?"Changes saved":"Published");closeForm();show(SEC)}catch(e){btn.disabled=false;$("#prog").hidden=$("#pt").hidden=true;toast("Could not save: "+(e.code=="storage/unauthorized"?"storage rules block this upload":e.message))}}
+toast(F.id?"Changes saved":"Published");closeForm();show(SEC)}catch(e){btn.disabled=false;$("#prog").hidden=$("#pt").hidden=true;toast(why(e),6000)}}
 // ---- orders
 async function ord(){const s=await db.collection("orders").orderBy("ts","desc").limit(100).get(),l=s.docs.map(d=>({id:d.id,...d.data()}));
 $("#main").innerHTML=`<div class="sh"><div><h2>Orders</h2><p class="mut">${l.length} latest</p></div></div><div class="list">${l.map(o=>{let p=String(o.phone||"").replace(/\D/g,"");if(p.startsWith("0"))p="234"+p.slice(1);
